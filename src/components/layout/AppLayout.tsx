@@ -85,7 +85,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-slate-50">
         {/* Desktop Sidebar - Black with White Text */}
-        <Sidebar className="hidden md:flex bg-slate-200">
+        <Sidebar className="hidden md:flex bg-black">
           <SidebarHeader className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-none flex items-center justify-center" style={{ backgroundColor: '#D4AF37' }}>
@@ -162,13 +162,13 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
           </SidebarContent>
 
           <SidebarFooter className="p-2">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center mx-5 justify-between">
             <p>Logout</p>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={logout}
-                className="shrink-0 text-white hover:bg-[#1a1a1a] hover:text-white"
+                className="shrink-0 text-white bg-[#1a1a1a]"
               >
                 <LogOut className="w-4 h-4" />
               </Button>
