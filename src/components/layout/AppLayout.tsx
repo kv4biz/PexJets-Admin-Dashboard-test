@@ -85,22 +85,22 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-slate-50">
         {/* Desktop Sidebar - Black with White Text */}
-        <Sidebar className="hidden md:flex bg-black">
-          <SidebarHeader className="p-4" style={{ borderBottom: '1px solid #1a1a1a' }}>
+        <Sidebar className="hidden md:flex bg-slate-200">
+          <SidebarHeader className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-none flex items-center justify-center" style={{ backgroundColor: '#D4AF37' }}>
                 <Plane className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="text-white">PexJets</h2>
-                <p className="text-slate-400">Admin Portal</p>
+                <h2 className="text-black">PexJets</h2>
+                <p className="text-slate-600">Admin Portal</p>
               </div>
             </div>
           </SidebarHeader>
 
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="text-slate-400">Main Menu</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-slate-600">Main Menu</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {menuItems.map((item) => (
@@ -108,7 +108,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
                       <SidebarMenuButton
                         onClick={() => handleNavigate(item.id)}
                         isActive={currentPage === item.id}
-                        className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-white hover:bg-[#1a1a1a] hover:text-white'}
+                        className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-black hover:bg-[#1a1a1a] hover:text-white'}
                       >
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
@@ -121,7 +121,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
 
             {isAdmin && (
               <SidebarGroup>
-                <SidebarGroupLabel className="text-slate-400">Admin</SidebarGroupLabel>
+                <SidebarGroupLabel className="text-slate-600">Admin</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     {adminMenuItems.map((item) => (
@@ -129,7 +129,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
                         <SidebarMenuButton
                           onClick={() => handleNavigate(item.id)}
                           isActive={currentPage === item.id}
-                          className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-white hover:bg-[#1a1a1a] hover:text-white'}
+                          className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-black hover:bg-[#1a1a1a] hover:text-white'}
                         >
                           <item.icon className="w-4 h-4" />
                           <span>{item.label}</span>
@@ -149,7 +149,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
                       <SidebarMenuButton
                         onClick={() => handleNavigate(item.id)}
                         isActive={currentPage === item.id}
-                        className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-white hover:bg-[#1a1a1a] hover:text-white'}
+                        className={currentPage === item.id ? 'bg-[#D4AF37] text-black hover:bg-[#D4AF37] hover:text-black' : 'text-black hover:bg-[#1a1a1a] hover:text-white'}
                       >
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
@@ -161,19 +161,9 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
             </SidebarGroup>
           </SidebarContent>
 
-          <SidebarFooter className="p-4" style={{ borderTop: '1px solid #1a1a1a' }}>
+          <SidebarFooter className="p-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <Avatar className="w-8 h-8">
-                  <AvatarFallback style={{ backgroundColor: '#D4AF37', color: '#0C0C0C' }}>
-                    {user?.name.split(' ').map(n => n[0]).join('') || 'U'}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white truncate">{user?.name}</p>
-                  <p className="text-slate-400">{user?.role}</p>
-                </div>
-              </div>
+            <p>Logout</p>
               <Button
                 variant="ghost"
                 size="icon"
